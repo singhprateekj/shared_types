@@ -1,0 +1,35 @@
+{
+  "name": "shared_types",
+  "version": "1.0.0",
+  "description": "Shared Database for aal Real Estate applications",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9",
+    "@sap/hdi-deploy": "^5.6.0",
+    "express": "^4",
+    "hdb": "^2.26.2"
+  },
+  "devDependencies": {
+    "@cap-js/hana": "^2.4.1",
+    "@cap-js/sqlite": "^2",
+    "@sap/cds": "^9",
+    "@sap/cds-dk": "^9",
+    "@sap/hdi-deploy": "^5.6.0",
+    "express": "^4"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "deploy": "cds build --production && cds deploy --to hana:masterDB-hdi"
+  },
+  "private": true,
+  "cds": {
+    "hana": {
+      "deploy-format": "hdbtable"
+    },
+    "requires": {
+      "[production]": {
+        "db": "hana"
+      }
+    }
+  }
+}
